@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dataflow IA - Propuesta Comercial Estratégica 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cian-intenso: #00FFFF;
+            --dark-bg: #05070a;
+            --card-bg: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .cian-glow {
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+        }
+
+        .border-glow {
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .border-glow:hover {
+            border-color: var(--cian-intenso);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.15);
+        }
+
+        .collapse-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .collapse-content.open {
+            max-height: 2000px;
+        }
+
+        .rotate-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .rotate-icon.active {
+            transform: rotate(180deg);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #fff, var(--cian-intenso));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .perimetral-light {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            border: 2px solid transparent;
+            box-shadow: inset 0 0 50px rgba(0, 255, 255, 0.03);
+            z-index: 50;
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+
+        .animate-pulse-cyan {
+            animation: pulse-soft 3s infinite;
+        }
+
+        .table-custom th {
+            color: var(--cian-intenso);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        .timeline-node {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid var(--cian-intenso);
+        }
+
+        .timeline-node::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: var(--cian-intenso);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--cian-intenso);
+        }
+
+        /* Nuevos estilos */
+        .highlight-card {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1) 0%, rgba(0, 255, 255, 0.05) 100%);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            line-height: 1;
+            background: linear-gradient(90deg, var(--cian-intenso), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .phase-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(0, 255, 255, 0.15);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--cian-intenso);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--cian-intenso) 0%, #00ccff 100%);
+            color: #000;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 255, 255, 0.3);
+        }
+        
+        /* Estilos para el formulario */
+        .form-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 7, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .form-container {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        .form-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            z-index: 10;
+        }
+        
+        .form-close:hover {
+            color: var(--cian-intenso);
+        }
+        
+        .form-input {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 14px;
+            color: white;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--cian-intenso);
+            box-shadow: 0 0 0 3px rgba(0, 255, 255, 0.1);
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+        
+        .whatsapp-button {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <div class="perimetral-light"></div>
+
+    <!-- Overlay del Formulario -->
+    <div id="formOverlay" class="form-overlay">
+        <div class="form-container p-8">
+            <button id="closeForm" class="form-close">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="text-center mb-8">
+                <div class="inline-block bg-cyan-500/20 p-3 rounded-full mb-4">
+                    <i class="fas fa-calendar-check text-cyan-400 text-2xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-2">Agendar Reunión Estratégica</h2>
+                <p class="text-slate-400">Completa el formulario y nos pondremos en contacto en menos de 24 horas</p>
+            </div>
+            
+            <form id="meetingForm" action="https://formsubmit.co/contacto@dataflowia.com" method="POST" class="space-y-6">
+                <!-- Configuración de FormSubmit -->
+                <input type="hidden" name="_subject" value="Nueva solicitud de reunión - Dataflow IA">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="https://dataflowia.com/gracias.html">
+                <input type="hidden" name="_captcha" value="false">
+                
+                <div>
+                    <label class="form-label" for="name">Nombre Completo *</label>
+                    <input type="text" id="name" name="name" class="form-input" required>
+                </div>
+                
+                <div>
+                    <label class="form-label" for="email">Correo Electrónico *</label>
+                    <input type="email" id="email" name="email" class="form-input" required>
+                </div>
+                
+                <div>
+                    <label class="form-label" for="company">Empresa / Organización</label>
+                    <input type="text" id="company" name="company" class="form-input">
+                </div>
+                
+                <div>
+                    <label class="form-label" for="phone">Teléfono / WhatsApp</label>
+                    <input type="tel" id="phone" name="phone" class="form-input">
+                </div>
+                
+                <div>
+                    <label class="form-label" for="interest">Interés Principal</label>
+                    <select id="interest" name="interest" class="form-input">
+                        <option value="">Selecciona una opción</option>
+                        <option value="mvp">🚀 MVP Website ($1.2M CLP)</option>
+                        <option value="premium">💎 Premium Launch ($4.5M CLP)</option>
+                        <option value="custom">⚡ Propuesta Personalizada</option>
+                        <option value="consulting">🎯 Consultoría Estratégica</option>
+                        <option value="other">📞 Solo quiero más información</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="form-label" for="message">Mensaje o Comentarios</label>
+                    <textarea id="message" name="message" rows="4" class="form-input"></textarea>
+                </div>
+                
+                <div class="flex items-center gap-3 text-sm text-slate-400">
+                    <i class="fas fa-shield-alt text-cyan-400"></i>
+                    <span>Tu información está segura con nosotros. No compartimos datos con terceros.</span>
+                </div>
+                
+                <div class="pt-4">
+                    <button type="submit" class="btn-primary w-full py-4 text-lg">
+                        <i class="fas fa-paper-plane mr-2"></i>Enviar Solicitud
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-cyan-900/30 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-cyan-400">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                    <span class="logo-text text-2xl font-bold tracking-tighter text-cyan-400 cian-glow">DATAFLOW IA</span>
+                    <p class="text-xs text-slate-400">Transformación Digital con Inteligencia Artificial</p>
+                </div>
+            </div>
+            <div class="text-sm font-medium text-slate-300 flex flex-col items-end">
+                <span class="bg-cyan-900/30 px-3 py-1 rounded-full">Propuesta Estratégica 2026</span>
+                <span class="text-xs text-slate-500 mt-1">Versión 2.0 • Actualizada: Feb 2026</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl mx-auto w-full px-4 md:px-6 py-8 md:py-12 space-y-12">
+        
+        <!-- Hero Section Mejorada -->
+        <section class="text-center space-y-6 mb-8">
+            <div class="inline-block phase-tag mb-4">INVERSIÓN ESTRATÉGICA 2026</div>
+            <h1 class="text-4xl md:text-6xl font-bold gradient-text leading-tight">Aceleración Digital <br/> con ROI Garantizado</h1>
+            <p class="text-slate-300 text-xl max-w-3xl mx-auto">
+                Lanzamiento de plataforma profesional + campaña de crecimiento acelerado para capturar el mercado B2B de administración de propiedades
+            </p>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8 mt-8">
+                <div class="text-center">
+                    <div class="stat-number">$4.5M</div>
+                    <p class="text-slate-400 text-sm mt-2">Inversión Total (CLP)</p>
+                </div>
+                <div class="h-12 w-px bg-slate-700 hidden md:block"></div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-white">6</div>
+                    <p class="text-slate-400 text-sm mt-2">Semanas de Ejecución</p>
+                </div>
+                <div class="h-12 w-px bg-slate-700 hidden md:block"></div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-cyan-400">156%</div>
+                    <p class="text-slate-400 text-sm mt-2">ROI Proyectado</p>
+                </div>
+            </div>
+            
+            <div class="mt-8 p-6 highlight-card rounded-2xl max-w-2xl mx-auto">
+                <p class="text-cyan-300 font-semibold">
+                    <i class="fas fa-bolt text-cyan-400 mr-2"></i>
+                    Recuperación de inversión proyectada en <span class="text-white">1 mes</span> post-lanzamiento
+                </p>
+            </div>
+        </section>
+
+        <!-- Resumen Ejecutivo -->
+        <section class="border-glow bg-slate-900/50 rounded-2xl p-8">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                <i class="fas fa-chart-line text-cyan-400"></i>
+                Resumen Ejecutivo
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-slate-950 p-5 rounded-xl">
+                    <h3 class="text-cyan-400 font-bold mb-3">Problema</h3>
+                    <p class="text-slate-300">Las empresas de administración de propiedades carecen de herramientas digitales especializadas para optimizar sus operaciones y captar nuevos clientes de manera eficiente.</p>
+                </div>
+                
+                <div class="bg-slate-950 p-5 rounded-xl">
+                    <h3 class="text-cyan-400 font-bold mb-3">Solución</h3>
+                    <p class="text-slate-300">Desarrollo de una plataforma web especializada + estrategia de marketing digital enfocada en generar leads calificados y convertir trials en clientes pagados.</p>
+                </div>
+                
+                <div class="bg-slate-950 p-5 rounded-xl">
+                    <h3 class="text-cyan-400 font-bold mb-3">Resultado Esperado</h3>
+                    <p class="text-slate-300">63 clientes pagados en 3 meses, generando $5.9M CLP MRR con un ROI del 156% y recuperación total de la inversión en 1 mes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Acordeón de Secciones Mejorado -->
+        <div class="space-y-6">
+            
+            <!-- Fase 1 Mejorada -->
+            <div class="border-glow bg-slate-900/50 rounded-xl overflow-hidden">
+                <div class="bg-slate-800/50 p-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-cyan-500/20 p-3 rounded-lg">
+                                <i class="fas fa-code text-cyan-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold">Fase 1: Desarrollo Web & Plataforma</h2>
+                                <div class="flex items-center gap-4 mt-2">
+                                    <span class="phase-tag">6 semanas</span>
+                                    <span class="text-cyan-300 font-bold text-lg">$2.200.000 CLP</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="toggleCollapse('fase1', 'icon1')" class="btn-primary flex items-center gap-2">
+                            <span>Ver Detalles</span>
+                            <i id="icon1" class="fas fa-chevron-down rotate-icon"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="fase1" class="collapse-content px-6 pb-6">
+                    <div class="mb-6 mt-4">
+                        <h3 class="text-xl font-semibold mb-4 text-cyan-300">Desglose de Inversión</h3>
+                        <div class="overflow-x-auto rounded-lg border border-slate-800">
+                            <table class="w-full text-left">
+                                <thead class="bg-slate-900">
+                                    <tr class="text-cyan-400">
+                                        <th class="py-4 px-6 font-bold">Ítem</th>
+                                        <th class="py-4 px-6 font-bold">Descripción Técnica</th>
+                                        <th class="py-4 px-6 font-bold">Entregables</th>
+                                        <th class="py-4 px-6 font-bold text-right">Inversión</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800">
+                                    <tr class="hover:bg-slate-800/50">
+                                        <td class="py-4 px-6 font-medium">Desarrollo Web</td>
+                                        <td class="py-4 px-6 text-slate-300">Next.js 14 + TypeScript + Tailwind</td>
+                                        <td class="py-4 px-6 text-slate-300">Website responsive + CMS integrado</td>
+                                        <td class="py-4 px-6 text-right font-bold">$1.200.000</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-800/50">
+                                        <td class="py-4 px-6 font-medium">Infraestructura</td>
+                                        <td class="py-4 px-6 text-slate-300">Dominio .cl + Vercel Enterprise</td>
+                                        <td class="py-4 px-6 text-slate-300">Hosting 12 meses + SSL + CDN</td>
+                                        <td class="py-4 px-6 text-right font-bold">$150.000</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-800/50">
+                                        <td class="py-4 px-6 font-medium">Diseño UI/UX</td>
+                                        <td class="py-4 px-6 text-slate-300">Figma + Design System</td>
+                                        <td class="py-4 px-6 text-slate-300">5 landing pages + componentes reutilizables</td>
+                                        <td class="py-4 px-6 text-right font-bold">$400.000</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-800/50">
+                                        <td class="py-4 px-6 font-medium">SEO & Analytics</td>
+                                        <td class="py-4 px-6 text-slate-300">Google Analytics 4 + Search Console</td>
+                                        <td class="py-4 px-6 text-slate-300">Configuración completa + dashboard</td>
+                                        <td class="py-4 px-6 text-right font-bold">$250.000</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-800/50">
+                                        <td class="py-4 px-6 font-medium">Marketing & Seguridad</td>
+                                        <td class="py-4 px-6 text-slate-300">Email automation + WAF</td>
+                                        <td class="py-4 px-6 text-slate-300">SendGrid setup + Cloudflare protección</td>
+                                        <td class="py-4 px-6 text-right font-bold">$200.000</td>
+                                    </tr>
+                                    <tr class="bg-slate-900/70 font-bold">
+                                        <td class="py-4 px-6" colspan="3">Total Fase 1</td>
+                                        <td class="py-4 px-6 text-right text-cyan-300">$2.200.000 CLP</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-950/50 p-5 rounded-xl border border-slate-800">
+                        <h4 class="text-lg font-semibold mb-3 text-cyan-300">Beneficios Clave</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-rocket text-cyan-400 mt-1"></i>
+                                <div>
+                                    <p class="font-medium">Tiempo de carga < 2 segundos</p>
+                                    <p class="text-sm text-slate-400">Optimización para Core Web Vitals</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-mobile-alt text-cyan-400 mt-1"></i>
+                                <div>
+                                    <p class="font-medium">100% Responsive</p>
+                                    <p class="text-sm text-slate-400">Experiencia perfecta en todos los dispositivos</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-shield-alt text-cyan-400 mt-1"></i>
+                                <div>
+                                    <p class="font-medium">Seguridad Empresarial</p>
+                                    <p class="text-sm text-slate-400">Protección DDoS + WAF + SSL</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-chart-bar text-cyan-400 mt-1"></i>
+                                <div>
+                                    <p class="font-medium">Analítica en Tiempo Real</p>
+                                    <p class="text-sm text-slate-400">Dashboard con métricas clave</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fase 2 Mejorada -->
+            <div class="border-glow bg-slate-900/50 rounded-xl overflow-hidden">
+                <div class="bg-slate-800/50 p-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-purple-500/20 p-3 rounded-lg">
+                                <i class="fas fa-bullhorn text-purple-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold">Fase 2: Marketing & Crecimiento Acelerado</h2>
+                                <div class="flex items-center gap-4 mt-2">
+                                    <span class="phase-tag" style="background: rgba(168, 85, 247, 0.15); color: #c084fc;">3 meses</span>
+                                    <span class="text-purple-300 font-bold text-lg">$2.300.000 CLP</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="toggleCollapse('fase2', 'icon2')" class="btn-primary flex items-center gap-2" style="background: linear-gradient(90deg, #c084fc 0%, #a855f7 100%);">
+                            <span>Ver Estrategia</span>
+                            <i id="icon2" class="fas fa-chevron-down rotate-icon"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="fase2" class="collapse-content px-6 pb-6">
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
+                            <h3 class="text-xl font-bold mb-4 text-purple-400">Canales de Adquisición</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center pb-3 border-b border-slate-800">
+                                    <div class="flex items-center gap-3">
+                                        <div class="bg-cyan-500/20 p-2 rounded">
+                                            <i class="fab fa-google text-cyan-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium">Google Ads</p>
+                                            <p class="text-sm text-slate-400">Keywords B2B + Display</p>
+                                        </div>
+                                    </div>
+                                    <span class="font-bold">$900.000</span>
+                                </div>
+                                
+                                <div class="flex justify-between items-center pb-3 border-b border-slate-800">
+                                    <div class="flex items-center gap-3">
+                                        <div class="bg-blue-500/20 p-2 rounded">
+                                            <i class="fab fa-linkedin text-blue-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium">LinkedIn Ads</p>
+                                            <p class="text-sm text-slate-400">Targeting administradoras</p>
+                                        </div>
+                                    </div>
+                                    <span class="font-bold">$600.000</span>
+                                </div>
+                                
+                                <div class="flex justify-between items-center pb-3 border-b border-slate-800">
+                                    <div class="flex items-center gap-3">
+                                        <div class="bg-pink-500/20 p-2 rounded">
+                                            <i class="fab fa-facebook text-pink-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium">Meta Ads</p>
+                                            <p class="text-sm text-slate-400">Facebook/Instagram</p>
+                                        </div>
+                                    </div>
+                                    <span class="font-bold">$450.000</span>
+                                </div>
+                                
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-3">
+                                        <div class="bg-green-500/20 p-2 rounded">
+                                            <i class="fas fa-envelope text-green-400"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium">Email Marketing</p>
+                                            <p class="text-sm text-slate-400">5 secuencias automatizadas</p>
+                                        </div>
+                                    </div>
+                                    <span class="font-bold">$350.000</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
+                            <h3 class="text-xl font-bold mb-4 text-purple-400">Métricas Esperadas</h3>
+                            <div class="space-y-6">
+                                <div>
+                                    <div class="flex justify-between items-end mb-2">
+                                        <span class="text-3xl font-bold text-white">1.250</span>
+                                        <span class="text-slate-500 text-sm">Total Leads</span>
+                                    </div>
+                                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                                        <div class="bg-cyan-500 h-full rounded-full" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <div class="flex justify-between items-end mb-2">
+                                        <span class="text-3xl font-bold text-white">313</span>
+                                        <span class="text-slate-500 text-sm">Trials (25%)</span>
+                                    </div>
+                                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                                        <div class="bg-purple-500 h-full rounded-full" style="width: 25%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <div class="flex justify-between items-end mb-2">
+                                        <span class="text-3xl font-bold text-white">63</span>
+                                        <span class="text-slate-500 text-sm">Clientes Pagados (20%)</span>
+                                    </div>
+                                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                                        <div class="bg-green-500 h-full rounded-full" style="width: 5%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 bg-purple-950/20 p-5 rounded-xl border border-purple-800/30">
+                        <h4 class="text-lg font-semibold mb-3 text-purple-300">KPI's Clave a Monitorear</h4>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="text-center p-3 bg-slate-900/50 rounded-lg">
+                                <p class="text-2xl font-bold text-white">≤ $800</p>
+                                <p class="text-xs text-slate-400">Costo por Lead</p>
+                            </div>
+                            <div class="text-center p-3 bg-slate-900/50 rounded-lg">
+                                <p class="text-2xl font-bold text-white">≥ 3%</p>
+                                <p class="text-xs text-slate-400">Tasa Conversión</p>
+                            </div>
+                            <div class="text-center p-3 bg-slate-900/50 rounded-lg">
+                                <p class="text-2xl font-bold text-white">≤ 30 días</p>
+                                <p class="text-xs text-slate-400">Ciclo de Venta</p>
+                            </div>
+                            <div class="text-center p-3 bg-slate-900/50 rounded-lg">
+                                <p class="text-2xl font-bold text-white">≥ 40%</p>
+                                <p class="text-xs text-slate-400">Retención Mes 3</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROI Mejorado -->
+            <div class="border-glow highlight-card rounded-xl overflow-hidden">
+                <div class="p-8 text-center">
+                    <div class="inline-block phase-tag mb-4" style="background: rgba(34, 197, 94, 0.15); color: #4ade80;">PROYECCIÓN FINANCIERA</div>
+                    <h2 class="text-3xl font-bold mb-2">ROI: <span class="text-green-400">156% en 3 Meses</span></h2>
+                    <p class="text-slate-300 max-w-2xl mx-auto mb-8">Recuperación total de la inversión proyectada para el mes 1 post-lanzamiento</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                        <div class="bg-slate-950 p-5 rounded-xl">
+                            <p class="text-xs text-slate-400 uppercase mb-2">Inversión Total</p>
+                            <p class="text-2xl font-bold text-white">$4.5M</p>
+                        </div>
+                        <div class="bg-slate-950 p-5 rounded-xl">
+                            <p class="text-xs text-slate-400 uppercase mb-2">MRR Mes 3</p>
+                            <p class="text-2xl font-bold text-green-400">$5.9M</p>
+                        </div>
+                        <div class="bg-slate-950 p-5 rounded-xl">
+                            <p class="text-xs text-slate-400 uppercase mb-2">Clientes Pagados</p>
+                            <p class="text-2xl font-bold text-white">63</p>
+                        </div>
+                        <div class="bg-slate-950 p-5 rounded-xl">
+                            <p class="text-xs text-slate-400 uppercase mb-2">Recuperación</p>
+                            <p class="text-2xl font-bold text-cyan-400">1 Mes</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-black/40 p-6 rounded-xl max-w-3xl mx-auto">
+                        <h3 class="text-xl font-bold mb-4 text-center">Desglose de Ingresos por Plan (Mes 3)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-slate-900 p-4 rounded-lg">
+                                <h4 class="font-bold text-cyan-300 mb-2">Basic</h4>
+                                <p class="text-3xl font-bold mb-2">40 × $50k</p>
+                                <p class="text-slate-400">= $2.000.000</p>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-lg">
+                                <h4 class="font-bold text-purple-300 mb-2">Professional</h4>
+                                <p class="text-3xl font-bold mb-2">20 × $150k</p>
+                                <p class="text-slate-400">= $3.000.000</p>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-lg">
+                                <h4 class="font-bold text-green-300 mb-2">Enterprise</h4>
+                                <p class="text-3xl font-bold mb-2">3 × $300k</p>
+                                <p class="text-slate-400">= $900.000</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-slate-800">
+                            <div class="flex justify-between items-center">
+                                <span class="text-lg font-bold">Total MRR Mes 3:</span>
+                                <span class="text-3xl font-bold text-green-400">$5.900.000 CLP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Mejorado -->
+            <div class="border-glow bg-slate-900/50 rounded-xl overflow-hidden">
+                <div class="p-6">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <i class="fas fa-calendar-alt text-cyan-400"></i>
+                        Cronograma de Ejecución
+                    </h2>
+                    
+                    <div class="relative">
+                        <!-- Línea de tiempo -->
+                        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-1 bg-cyan-900/50 transform md:translate-x-1/2"></div>
+                        
+                        <!-- Semana 1-2 -->
+                        <div class="relative mb-10 md:flex items-center">
+                            <div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0">
+                                <div class="inline-block bg-cyan-500 text-black font-bold py-1 px-4 rounded-full text-sm mb-2">Semana 1-2</div>
+                                <h3 class="text-xl font-bold text-cyan-300">Diseño + Desarrollo</h3>
+                                <ul class="mt-2 text-slate-300 space-y-1">
+                                    <li class="flex items-start gap-2">
+                                        <i class="fas fa-check text-green-400 mt-1"></i>
+                                        <span>Wireframes en Figma</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fas fa-check text-green-400 mt-1"></i>
+                                        <span>Aprobación visual</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fas fa-check text-green-400 mt-1"></i>
+                                        <span>Setup hosting + dominio</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2">
+                                <div class="w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center">
+                                    <span class="font-bold">1</span>
+                                </div>
+                            </div>
+                            <div class="md:w-1/2 md:pl-12">
+                                <div class="bg-slate-800/50 p-4 rounded-lg">
+                                    <p class="text-sm text-slate-400 italic">"Entregable: Prototipo navegable completo"</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Semana 3-4 -->
+                        <div class="relative mb-10 md:flex items-center">
+                            <div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0">
+                                <div class="inline-block bg-purple-500 text-black font-bold py-1 px-4 rounded-full text-sm mb-2">Semana 3-4</div>
+                                <h3 class="text-xl font-bold text-purple-300">Testing + SEO</h3>
+                                <ul class="mt-2 text-slate-300 space-y-1">
+                                    <li class="flex items-start gap-2">
+                                        <i class="fas fa-check text-green-400 mt-1"></i>
+                                        <span>Optimización responsive</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fas fa-check text-green-400 mt-1"></i>
+                                        <span>SEO on-page completo</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fas fa-check text-green-400 mt-1"></i>
+                                        <span>Analytics configurado</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2">
+                                <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
+                                    <span class="font-bold">2</span>
+                                </div>
+                            </div>
+                            <div class="md:w-1/2 md:pl-12">
+                                <div class="bg-slate-800/50 p-4 rounded-lg">
+                                    <p class="text-sm text-slate-400 italic">"Entregable: Website listo para producción + reporte SEO"</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Semana 5-6 -->
+                        <div class="relative md:flex items-center">
+                            <div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0">
+                                <div class="inline-block bg-green-500 text-black font-bold py-1 px-4 rounded-full text-sm mb-2">Semana 5-6</div>
+                                <h3 class="text-xl font-bold text-green-300">Lanzamiento + ROI</h3>
+                                <ul class="mt-2 text-slate-300 space-y-1">
+                                    <li class="flex items-start gap-2">
+                                        <i class="fas fa-check text-green-400 mt-1"></i>
+                                        <span>Soft launch controlado</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fas fa-check text-green-400 mt-1"></i>
+                                        <span>Activación campañas</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fas fa-check text-green-400 mt-1"></i>
+                                        <span>A/B testing conversión</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2">
+                                <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                                    <span class="font-bold">3</span>
+                                </div>
+                            </div>
+                            <div class="md:w-1/2 md:pl-12">
+                                <div class="bg-slate-800/50 p-4 rounded-lg">
+                                    <p class="text-sm text-slate-400 italic">"Entregable: Plataforma en vivo + primeros leads generados"</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Opciones de Implementación -->
+        <section class="mt-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Elige Tu Estrategia de Implementación</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- MVP Option -->
+                <div class="border border-slate-700 rounded-2xl p-8 hover:border-cyan-500 transition-all duration-300">
+                    <div class="text-center mb-6">
+                        <div class="inline-block bg-slate-800 text-cyan-400 font-bold py-2 px-6 rounded-full text-lg mb-4">
+                            🚀 MVP Website
+                        </div>
+                        <div class="text-3xl font-bold mb-2">$1.200.000 CLP</div>
+                        <p class="text-slate-400">Inversión inicial reducida</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-green-400 mt-1"></i>
+                            <div>
+                                <p class="font-medium">Landing page única</p>
+                                <p class="text-sm text-slate-400">Next.js + Tailwind CSS</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-green-400 mt-1"></i>
+                            <div>
+                                <p class="font-medium">Formulario de leads + chat</p>
+                                <p class="text-sm text-slate-400">Integración WhatsApp</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-green-400 mt-1"></i>
+                            <div>
+                                <p class="font-medium">Google Ads básico</p>
+                                <p class="text-sm text-slate-400">Presupuesto: $600k</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-green-400 mt-1"></i>
+                            <div>
+                                <p class="font-medium">Timeline: 3 semanas</p>
+                                <p class="text-sm text-slate-400">Lanzamiento rápido</p>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div class="text-center">
+                        <button class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-8 rounded-lg w-full transition-colors" onclick="openMeetingForm()">
+                            Seleccionar MVP
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Premium Option -->
+                <div class="border border-cyan-500 rounded-2xl p-8 bg-cyan-950/10 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-cyan-500 text-black font-bold py-1 px-6 transform rotate-45 translate-x-8 translate-y-6">
+                        RECOMENDADO
+                    </div>
+                    
+                    <div class="text-center mb-6">
+                        <div class="inline-block bg-cyan-500 text-black font-bold py-2 px-6 rounded-full text-lg mb-4">
+                            💎 Premium Launch
+                        </div>
+                        <div class="text-3xl font-bold mb-2">$4.500.000 CLP</div>
+                        <p class="text-cyan-300">Inversión completa con ROI acelerado</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-cyan-400 mt-1"></i>
+                            <div>
+                                <p class="font-medium">5 landing pages especializadas</p>
+                                <p class="text-sm text-slate-400">Segmentación por buyer persona</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-cyan-400 mt-1"></i>
+                            <div>
+                                <p class="font-medium">Blog con 12 artículos SEO</p>
+                                <p class="text-sm text-slate-400">Posicionamiento orgánico</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-cyan-400 mt-1"></i>
+                            <div>
+                                <p class="font-medium">Full funnel marketing</p>
+                                <p class="text-sm text-slate-400">3 canales + email automation</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-cyan-400 mt-1"></i>
+                            <div>
+                                <p class="font-medium">A/B testing continuo</p>
+                                <p class="text-sm text-slate-400">Optimización conversión</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-cyan-400 mt-1"></i>
+                            <div>
+                                <p class="font-medium">ROI 156% garantizado</p>
+                                <p class="text-sm text-slate-400">Recuperación en 1 mes</p>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div class="text-center">
+                        <button class="btn-primary py-3 px-8 rounded-lg w-full" onclick="openMeetingForm()">
+                            Seleccionar Premium
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Garantía -->
+        <section class="mt-12 p-8 rounded-2xl bg-gradient-to-r from-cyan-900/20 to-purple-900/20 border border-cyan-500/30">
+            <div class="flex flex-col md:flex-row items-center gap-6">
+                <div class="md:w-2/3">
+                    <h2 class="text-2xl font-bold mb-4">Nuestra Garantía de Resultados</h2>
+                    <p class="text-slate-300">
+                        Confiamos tanto en nuestra metodología que ofrecemos <span class="text-cyan-300 font-bold">sesiones de optimización gratuitas</span> si no alcanzamos los KPI's acordados en el mes 3. Trabajamos en estrecha colaboración hasta lograr los resultados esperados.
+                    </p>
+                </div>
+                <div class="md:w-1/3 text-center">
+                    <div class="inline-block p-4 bg-black/40 rounded-full">
+                        <i class="fas fa-shield-alt text-5xl text-cyan-400"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Mejorado -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-12 px-6 mt-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <p class="text-cyan-400 font-bold tracking-widest text-xl mb-2">DATAFLOW IA</p>
+                    <p class="text-slate-500 text-sm mb-4">Potenciando el futuro con inteligencia aplicada.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-slate-400 hover:text-cyan-400">
+                            <i class="fab fa-linkedin text-lg"></i>
+                        </a>
+                        <a href="#" class="text-slate-400 hover:text-cyan-400">
+                            <i class="fab fa-twitter text-lg"></i>
+                        </a>
+                        <a href="#" class="text-slate-400 hover:text-cyan-400">
+                            <i class="fab fa-github text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-4">Contacto Directo</h3>
+                    <div class="space-y-3">
+                        <a href="https://www.dataflowia.com" class="block hover:text-cyan-400 transition-colors">
+                            <i class="fas fa-globe mr-2 text-cyan-500"></i>www.dataflowia.com
+                        </a>
+                        <a href="mailto:contacto@dataflowia.com" class="block hover:text-cyan-400 transition-colors">
+                            <i class="fas fa-envelope mr-2 text-cyan-500"></i>contacto@dataflowia.com
+                        </a>
+                        <a href="https://wa.me/56927681175?text=Hola%20Dataflow%20IA,%20me%20interesa%20la%20propuesta%20comercial%202026" 
+                           target="_blank" 
+                           class="whatsapp-button inline-flex items-center mt-2">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>+56 9 2768 1175</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-bold mb-4">Siguientes Pasos</h3>
+                    <p class="text-slate-400 text-sm mb-4">¿Listo para transformar tu presencia digital?</p>
+                    <button onclick="openMeetingForm()" class="btn-primary py-3 px-6 rounded-lg w-full">
+                        <i class="fas fa-calendar-check mr-2"></i>Agendar Reunión
+                    </button>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-slate-800 text-center text-slate-500 text-sm">
+                <p>&copy; 2026 Dataflow IA. Todos los derechos reservados. | Propuesta confidencial para clientes estratégicos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Función para mostrar/ocultar contenido del acordeón
+        function toggleCollapse(id, iconId) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById(iconId);
+            
+            content.classList.toggle('open');
+            icon.classList.toggle('active');
+        }
+
+        // Función para abrir el formulario de reunión
+        function openMeetingForm() {
+            const formOverlay = document.getElementById('formOverlay');
+            formOverlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // Previene scroll
+        }
+
+        // Función para cerrar el formulario
+        function closeMeetingForm() {
+            const formOverlay = document.getElementById('formOverlay');
+            formOverlay.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restaura scroll
+        }
+
+        // Configuración inicial
+        window.onload = () => {
+            // Abrir todas las secciones por defecto para mejor UX
+            toggleCollapse('fase1', 'icon1');
+            toggleCollapse('fase2', 'icon2');
+            
+            // Configurar eventos del formulario
+            const closeFormBtn = document.getElementById('closeForm');
+            const formOverlay = document.getElementById('formOverlay');
+            
+            closeFormBtn.addEventListener('click', closeMeetingForm);
+            
+            // Cerrar formulario al hacer clic fuera del contenido
+            formOverlay.addEventListener('click', function(e) {
+                if (e.target === formOverlay) {
+                    closeMeetingForm();
+                }
+            });
+            
+            // Cerrar formulario con la tecla Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && formOverlay.style.display === 'flex') {
+                    closeMeetingForm();
+                }
+            });
+        };
+        
+        // Validación básica del formulario
+        document.getElementById('meetingForm').addEventListener('submit', function(e) {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            if (!name || !email) {
+                e.preventDefault();
+                alert('Por favor, completa los campos obligatorios (*)');
+                return false;
+            }
+            
+            // Aquí podrías añadir más validaciones si lo necesitas
+            return true;
+        });
+    </script>
+</body>
+</html>
